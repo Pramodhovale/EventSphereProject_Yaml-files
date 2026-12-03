@@ -35,7 +35,7 @@ eureka:
 resilience4j:
   circuitbreaker:
     instances:
-      resourceService:
+      ResourceClientallocateResourcesResourceAllocationRequest:
         registerHealthIndicator: true
         slidingWindowSize: 5
         minimumNumberOfCalls: 5
