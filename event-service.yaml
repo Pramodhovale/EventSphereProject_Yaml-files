@@ -50,6 +50,12 @@ resilience4j:
         maxAttempts: 3
         waitDuration: 2s
 
+bulkhead:
+    instances:
+      resourceService:
+        maxConcurrentCalls: 5
+        maxWaitDuration: 0
+        
 management:
   endpoints:
     web:
