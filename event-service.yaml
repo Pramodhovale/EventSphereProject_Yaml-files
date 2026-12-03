@@ -47,3 +47,11 @@ management:
   endpoint:
     health:
       show-details: always
+
+resilience4j:
+  retry:
+    instances:
+      resourceService:
+        maxAttempts: 3
+        waitDuration: 2s
+      
