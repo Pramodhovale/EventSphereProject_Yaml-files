@@ -48,7 +48,6 @@ management:
     health:
       show-details: always
 
-resilience4j:
   retry:
     instances:
       resourceService:
