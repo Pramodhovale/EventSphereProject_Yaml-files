@@ -55,7 +55,20 @@ bulkhead:
       resourceService:
         maxConcurrentCalls: 5
         maxWaitDuration: 0
-        
+
+ ratelimiter:
+    instances:
+      resourceService:
+        limitForPeriod: 5
+        limitRefreshPeriod: 10s
+        timeoutDuration: 0
+
+  timelimiter:
+    instances:
+      resourceService:
+        timeoutDuration: 3s
+        cancelRunningFuture: true
+
 management:
   endpoints:
     web:
