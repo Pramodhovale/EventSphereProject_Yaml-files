@@ -20,6 +20,11 @@ spring:
         dialect: org.hibernate.dialect.MySQLDialect
         format_sql: true
 
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+
 eureka:
   client:
     service-url:
@@ -39,6 +44,12 @@ resilience4j:
         permittedNumberOfCallsInHalfOpenState: 3
         eventConsumerBufferSize: 10
 
+  retry:
+    instances:
+      resourceService:
+        maxAttempts: 3
+        waitDuration: 2s
+
 management:
   endpoints:
     web:
@@ -47,10 +58,3 @@ management:
   endpoint:
     health:
       show-details: always
-
-  retry:
-    instances:
-      resourceService:
-        maxAttempts: 3
-        waitDuration: 2s
-      
