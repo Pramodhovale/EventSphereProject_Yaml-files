@@ -4,11 +4,13 @@ server:
 spring:
   application:
     name: resource-service
+
   datasource:
     url: jdbc:mysql://localhost:3306/resource_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: root
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
+
   jpa:
     hibernate:
       ddl-auto: update
@@ -24,3 +26,10 @@ eureka:
       defaultZone: http://localhost:8751/eureka/
     fetch-registry: true
     register-with-eureka: true
+
+resilience4j:
+  timelimiter:
+    instances:
+      venueService:
+        timeoutDuration: 5s
+        cancelRunningFuture: true
